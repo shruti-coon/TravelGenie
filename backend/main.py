@@ -43,7 +43,14 @@ def main():
     print("          YOUR TRAVEL PLAN")
     print("===================================\n")
 
-    print(result.get("final_plan", "No travel plan generated."))
+    print("DEBUG: Available result keys:", list(result.keys()))
+
+    final_plan = result.get("final_plan")
+
+    if final_plan:
+      print(final_plan)
+    else:
+      print("\nERROR: Final plan is empty or missing.")
 
 
 if __name__ == "__main__":

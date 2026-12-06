@@ -1,3 +1,4 @@
+from pydantic import BaseModel, Field
 import os
 
 from dotenv import load_dotenv
@@ -7,13 +8,24 @@ from backend.tools import search_web
 
 load_dotenv()
 
+# ==========================================
+# STRUCTURED REVIEW OUTPUT
+# ==========================================
 
+class ReviewDecision(BaseModel):
+
+    approved: bool = Field(
+        description="Whether the itinerary meets the review criteria."
+    )
+
+    feedback: str = Field(
+        description="Problems found and improvements required."
+    )
 # ==========================================
 # LLM CONFIGURATION
 # ==========================================
 
-def get_llm():
-
+def get_llm(max_tokens=400):
     api_key = os.getenv("GROQ_API_KEY")
     model = os.getenv("GROQ_MODEL")
 
@@ -25,7 +37,7 @@ def get_llm():
 
     return ChatGroq(
         model=model,
-        max_tokens=400,
+        max_tokens=max_tokens,
         temperature=0.2,
         api_key=api_key
     )
@@ -244,7 +256,6 @@ def budget_agent(state):
         "budget_analysis": result
     }
 
-
 # ==========================================
 # AGENT 5: ITINERARY PLANNER
 # ==========================================
@@ -268,10 +279,13 @@ def itinerary_agent(state):
 
     Avoid unrealistic schedules.
     Do not invent opening hours or prices.
+
+    If reviewer feedback is provided, you MUST address
+    the identified problems while improving the itinerary.
+
     Keep the response concise and useful.
     """
 
-    # Limit research context to control token usage
     destination_info = str(
         state.get("destination_research", "")
     )[:2500]
@@ -279,6 +293,8 @@ def itinerary_agent(state):
     budget_info = str(
         state.get("budget_analysis", "")
     )[:1500]
+
+    review_feedback = state.get("review_feedback", "")
 
     user_input = f"""
     Destination: {state['destination']}
@@ -298,6 +314,12 @@ def itinerary_agent(state):
 
     Budget Analysis:
     {budget_info}
+
+    Reviewer Feedback:
+    {review_feedback if review_feedback else "No previous feedback. Create the initial itinerary."}
+
+    Revision Number:
+    {state.get('revision_count', 0)}
     """
 
     result = call_agent(prompt, user_input)
@@ -305,7 +327,6 @@ def itinerary_agent(state):
     return {
         "itinerary": result
     }
-
 
 # ==========================================
 # AGENT 6: TRAVEL REVIEWER
@@ -323,42 +344,97 @@ def review_agent(state):
     1. Budget feasibility
     2. Travel time feasibility
     3. Daily schedule feasibility
-    4. Whether preferences are considered
+    4. Whether user preferences are considered
     5. Whether important information is missing
     6. Potential travel risks
 
-    Provide:
-    - Overall assessment
-    - Problems identified
-    - Suggested improvements
-    - Final recommendations
+    APPROVE the itinerary if it is reasonably practical
+    and major issues have been addressed.
 
-    Do not approve unsupported claims as verified.
-    """
+    REJECT the itinerary if significant problems remain.
 
-    result = call_agent(
-        prompt,
-        f"""
-        User request: {state.get('user_request')}
+    Do not reject a plan merely because live booking
+    information is unavailable. Instead, require clear
+    disclosure of estimates and uncertainty.
 
-        Budget analysis:
-        {state.get('budget_analysis')}
+    Provide actionable feedback.
 
-        Itinerary:
-        {state.get('itinerary')}
+    Return the structured output requested by the schema.
+        IMPORTANT OUTPUT FORMAT:
 
-        Flight research:
-        {state.get('flight_research')}
+    Return your response as valid JSON.
 
-        Hotel research:
-        {state.get('hotel_research')}
-        """
-    )
+    The JSON must contain exactly these fields:
 
-    return {
-        "review": result
+    {
+        "approved": true,
+        "feedback": "Your review feedback here"
     }
 
+    The approved field must be a boolean.
+    The feedback field must be a string.
+
+    Do not include markdown code fences.
+    """
+
+    llm = get_llm(max_tokens=1500)
+
+    structured_llm = llm.with_structured_output(
+        ReviewDecision,
+        method="json_mode"
+    )
+
+    decision = structured_llm.invoke([
+        ("system", prompt),
+        (
+            "human",
+            f"""
+            User request:
+            {state.get('user_request')}
+
+            Budget analysis:
+            {str(state.get('budget_analysis', ''))[:1000]}
+
+            Itinerary:
+            {str(state.get('itinerary', ''))[:2500]}
+
+            Flight research:
+            {str(state.get('flight_research', ''))[:700]}
+
+            Hotel research:
+            {str(state.get('hotel_research', ''))[:700]}
+            """
+        )
+    ])
+
+    status = "approved" if decision.approved else "revise"
+
+    print("\n========== TRAVEL REVIEW ==========")
+    print("Status:", status.upper())
+    print("Feedback:", decision.feedback)
+    print("===================================\n")
+
+    return {
+        "review": decision.feedback,
+        "review_status": status,
+        "review_feedback": decision.feedback
+    }
+# ==========================================
+# AGENT 6.1: ITINERARY REVISION AGENT
+# ==========================================
+
+def itinerary_revision_agent(state):
+
+    print("\nTravelGenie is improving the itinerary...")
+
+    result = itinerary_agent(state)
+
+    current_revision = state.get("revision_count", 0)
+
+    return {
+        "itinerary": result["itinerary"],
+        "revision_count": current_revision + 1
+    }
 
 # ==========================================
 # AGENT 7: FINAL PLAN GENERATOR
@@ -366,54 +442,73 @@ def review_agent(state):
 
 def final_plan_agent(state):
 
+    print("\nTravelGenie is generating the final plan...")
+
     prompt = """
     You are TravelGenie's final travel plan generator.
 
-    Combine all the research into one organized travel plan.
+    Create a complete, practical travel plan using all supplied information.
 
-    Structure your response as:
+    Follow this structure:
 
     1. Trip Overview
     2. Destination Highlights
     3. Flight Information
     4. Accommodation Recommendations
-    5. Budget Breakdown
-    6. Day-wise Itinerary
-    7. Travel Tips
+    5. Detailed Budget Breakdown
+    6. Complete Day-wise Itinerary
+    7. Travel Tips and Safety
     8. Review and Recommendations
 
-    Make the output readable and practical.
+    Requirements:
+    - Include all five requested travel days.
+    - Include estimated costs in the requested currency.
+    - Clearly distinguish verified information from estimates.
+    - Mention missing information and uncertainties.
+    - Never invent hotel bookings, flight availability, or prices.
+    - Do not invent personal preferences or accessibility requirements.
+    - Clearly flag if the estimated expenses exceed the user's budget.
+    - Never claim that bookings have been made.
 
-    Clearly label estimated and unverified information.
-    Never claim that bookings have been made.
+    Produce a detailed but readable response.
     """
 
-    result = call_agent(
-        prompt,
-        f"""
-        User request:
-        {state.get('user_request')}
+    user_input = f"""
+    User request:
+    {state.get('user_request')}
 
-        Destination research:
-        {state.get('destination_research')}
+    Destination research:
+    {str(state.get('destination_research', ''))[:1500]}
 
-        Flight research:
-        {state.get('flight_research')}
+    Flight research:
+    {str(state.get('flight_research', ''))[:1000]}
 
-        Hotel research:
-        {state.get('hotel_research')}
+    Hotel research:
+    {str(state.get('hotel_research', ''))[:1000]}
 
-        Budget analysis:
-        {state.get('budget_analysis')}
+    Budget analysis:
+    {str(state.get('budget_analysis', ''))[:1500]}
 
-        Itinerary:
-        {state.get('itinerary')}
+    Itinerary:
+    {str(state.get('itinerary', ''))[:3000]}
 
-        Review:
-        {state.get('review')}
-        """
-    )
+    Review:
+    {state.get('review')}
+    """
+
+    # Give the final agent a larger output allowance.
+    llm = get_llm(max_tokens=2500)
+
+    response = llm.invoke([
+        ("system", prompt),
+        ("human", user_input)
+    ])
+
+    result = response.content
+
+    print("Final plan generated.")
+    print("Final plan length:", len(result) if result else 0)
 
     return {
-        "final_plan": result
+        "final_plan": result or "Unable to generate the final travel plan."
     }

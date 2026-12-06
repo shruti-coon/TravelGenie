@@ -3,7 +3,7 @@ from typing import TypedDict, List
 
 class TravelState(TypedDict, total=False):
 
-    # User Information
+    # User input
     user_request: str
     origin: str
     destination: str
@@ -13,13 +13,20 @@ class TravelState(TypedDict, total=False):
     currency: str
     preferences: List[str]
 
-    # Research Results
+    # Research results
     destination_research: str
     flight_research: str
     hotel_research: str
 
-    # Planning Results
+    # Planning results
     budget_analysis: str
     itinerary: str
+
+    # Review system
     review: str
+    review_status: str
+    review_feedback: str
+    revision_count: int
+
+    # Final output
     final_plan: str
