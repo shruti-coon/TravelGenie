@@ -1,0 +1,16 @@
+# Environment variables and secrets
+.env
+
+# Virtual environments
+myenv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing
+.pytest_cache/
+
+# Logs
+*.log
