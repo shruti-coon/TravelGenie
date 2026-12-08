@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import PlanTrip from "./pages/PlanTrip";
 import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
 import Dashboard from "./pages/Dashboard";
@@ -21,13 +21,15 @@ function App() {
 
         <div className="page-content">
           {activePage === "Dashboard" ? (
-            <Dashboard />
-          ) : (
-            <div className="coming-soon">
-              <h1>{activePage}</h1>
-              <p>This section is coming soon to TravelGenie.</p>
-            </div>
-          )}
+         <Dashboard />
+          ) : activePage === "Plan a Trip" ? (
+         <PlanTrip />
+        ) : (
+          <div className="coming-soon">
+         <h2>{activePage}</h2>
+        <p>This section is coming soon!</p>
+      </div>
+        )}
         </div>
       </main>
     </div>

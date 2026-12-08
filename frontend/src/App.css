@@ -1324,3 +1324,1232 @@ body {
     font-size: 30px;
   }
 }
+
+/* PLAN A TRIP PAGE */
+
+.plan-trip-page {
+  padding: 10px 5px 35px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.planner-hero {
+  background: linear-gradient(120deg, #536dfe, #8055dc, #d76eaf);
+  border-radius: 25px;
+  padding: 42px 48px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  overflow: hidden;
+}
+
+.planner-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+.planner-hero h1 {
+  font-size: 42px;
+  line-height: 1.2;
+  font-family: "Playfair Display", serif;
+  margin-bottom: 14px;
+}
+
+.planner-hero h1 span {
+  color: #ffe0f3;
+}
+
+.planner-hero p {
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 500px;
+  color: rgba(255,255,255,0.9);
+}
+
+.planner-hero-icon {
+  padding: 25px;
+  background: rgba(255,255,255,0.13);
+  border-radius: 50%;
+  transform: rotate(-15deg);
+}
+
+.trip-form {
+  background: white;
+  padding: 35px;
+  border-radius: 23px;
+  border: 1px solid #eeeaff;
+  box-shadow: 0 10px 35px rgba(80,70,150,0.05);
+}
+
+.form-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.form-heading h2 {
+  font-size: 23px;
+  color: #252747;
+  margin-bottom: 7px;
+}
+
+.form-heading p {
+  font-size: 14px;
+  color: #8586a2;
+}
+
+.step-label,
+.optional-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #8055dc;
+  background: #f1edff;
+  padding: 9px 13px;
+  border-radius: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #363653;
+}
+
+.form-group label svg {
+  color: #8055dc;
+}
+
+.form-group input,
+.form-group textarea,
+.budget-input select {
+  width: 100%;
+  border: 1px solid #e6e5f1;
+  background: #fbfaff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #292943;
+  outline: none;
+  transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.budget-input select:focus {
+  border-color: #8055dc;
+  box-shadow: 0 0 0 3px rgba(128,85,220,0.1);
+}
+
+.budget-input {
+  display: flex;
+  gap: 10px;
+}
+
+.budget-input select {
+  width: 115px;
+  flex-shrink: 0;
+}
+
+.form-divider {
+  height: 1px;
+  background: #eeeaf7;
+  margin: 35px 0;
+}
+
+.preference-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.preference-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 19px;
+  background: #fbfaff;
+  border: 1px solid #eae7f5;
+  border-radius: 14px;
+  color: #555574;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.preference-card svg {
+  color: #8055dc;
+}
+
+.preference-card:hover {
+  transform: translateY(-3px);
+  border-color: #a18ae9;
+}
+
+.preference-card.selected {
+  background: linear-gradient(120deg, #eeeaff, #fceaf4);
+  border-color: #8055dc;
+  color: #6746bd;
+}
+
+.requirements-group {
+  margin-top: 15px;
+}
+
+.form-group textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form-footer {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid #eeeaf7;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.form-footer p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8055dc;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.generate-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  border-radius: 12px;
+  padding: 16px 23px;
+  background: linear-gradient(120deg, #536dfe, #8055dc, #d76eaf);
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.generate-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(128,85,220,0.25);
+}
+
+.generate-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+@media (max-width: 768px) {
+  .planner-hero {
+    padding: 30px 25px;
+  }
+
+  .planner-hero h1 {
+    font-size: 32px;
+  }
+
+  .planner-hero-icon {
+    display: none;
+  }
+
+  .trip-form {
+    padding: 23px 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .preference-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .generate-button {
+    justify-content: center;
+  }
+}
+
+/* =================================
+   TRAVELGENIE - LARGE TYPOGRAPHY
+================================= */
+
+.dashboard {
+  font-size: 17px;
+}
+
+/* Welcome section */
+.dashboard .welcome-section {
+  padding: 48px;
+}
+
+.dashboard .welcome-label {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.dashboard .welcome-section h1 {
+  font-size: clamp(38px, 4vw, 52px);
+  line-height: 1.2;
+  font-weight: 800;
+  margin: 18px 0;
+}
+
+.dashboard .welcome-description {
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+.dashboard .welcome-section button {
+  font-size: 18px;
+  padding: 17px 26px;
+}
+
+/* Statistics */
+.dashboard .stats-grid {
+  gap: 24px;
+}
+
+.dashboard .stats-grid h3 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.dashboard .stats-grid p {
+  font-size: 16px;
+}
+
+.dashboard .stats-grid strong {
+  font-size: 38px;
+  font-weight: 800;
+}
+
+/* Section headings */
+.dashboard .panel-heading h2 {
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.dashboard .panel-heading p {
+  font-size: 17px;
+}
+
+/* Recent trips */
+.dashboard .trip-details h3 {
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.dashboard .trip-details p {
+  font-size: 17px;
+}
+
+.dashboard .trip-meta {
+  font-size: 16px;
+}
+
+.dashboard .trip-image span {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.dashboard .view-trip-button {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.dashboard .empty-trip p {
+  font-size: 17px;
+}
+
+/* Budget */
+.dashboard .chart-center span {
+  font-size: 13px;
+}
+
+.dashboard .chart-center strong {
+  font-size: 32px;
+}
+
+.dashboard .legend-item {
+  font-size: 17px;
+  padding: 11px 0;
+}
+
+.dashboard .legend-item strong {
+  font-size: 17px;
+}
+
+.dashboard .budget-note {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Quick actions */
+.dashboard .action-card {
+  padding: 25px;
+}
+
+.dashboard .action-card h3 {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.dashboard .action-card p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.dashboard .action-icon {
+  width: 54px;
+  height: 54px;
+}
+
+/* Buttons */
+.dashboard .text-button {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard .welcome-section {
+    padding: 30px 24px;
+  }
+
+  .dashboard .welcome-section h1 {
+    font-size: 36px;
+  }
+
+  .dashboard .welcome-description {
+    font-size: 17px;
+  }
+
+  .dashboard .stats-grid strong {
+    font-size: 32px;
+  }
+
+  .dashboard .panel-heading h2 {
+    font-size: 23px;
+  }
+
+  .dashboard .trip-details h3 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard .welcome-section h1 {
+    font-size: 31px;
+  }
+
+  .dashboard .welcome-label {
+    font-size: 13px;
+  }
+
+  .dashboard .panel-heading h2 {
+    font-size: 21px;
+  }
+}
+
+/* ==========================================
+   TRAVELGENIE — DASHBOARD LAYOUT UPGRADE
+   Bigger typography + Better space utilization
+========================================== */
+
+/* Main dashboard width */
+
+.page-content {
+  max-width: 1900px;
+  padding: 35px 42px 60px;
+  width: 100%;
+}
+
+.dashboard {
+  width: 100%;
+  font-family: "DM Sans", sans-serif;
+  color: #252747;
+}
+
+/* ==========================================
+   WELCOME BANNER
+========================================== */
+
+.dashboard .welcome-section {
+  min-height: 315px;
+  padding: 55px 60px;
+  border-radius: 25px;
+}
+
+.dashboard .welcome-label {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.dashboard .welcome-section h1 {
+  font-size: clamp(42px, 3.5vw, 55px);
+  line-height: 1.18;
+  max-width: 680px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.dashboard .welcome-description {
+  font-size: 19px;
+  line-height: 1.8;
+  max-width: 650px;
+}
+
+.dashboard .welcome-section button {
+  font-size: 17px;
+  padding: 17px 28px;
+  margin-top: 25px;
+}
+
+.dashboard .welcome-decoration {
+  width: 250px;
+  height: 210px;
+}
+
+.dashboard .welcome-decoration svg {
+  width: 90px;
+  height: 90px;
+}
+
+.dashboard .welcome-decoration span {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+
+/* ==========================================
+   STATISTICS CARDS
+========================================== */
+
+.dashboard .stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 23px;
+  margin-top: 32px;
+}
+
+.dashboard .stat-card {
+  min-height: 155px;
+  padding: 28px;
+  gap: 19px;
+  border-radius: 19px;
+  align-items: center;
+}
+
+.dashboard .stat-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+}
+
+.dashboard .stat-info {
+  min-width: 0;
+}
+
+.dashboard .stat-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #626583;
+  margin-bottom: 10px;
+}
+
+.dashboard .stat-info h2 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 38px;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #252747;
+  letter-spacing: -1.2px;
+}
+
+.dashboard .stat-subtitle {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #777995;
+  margin-top: 9px;
+}
+
+/* ==========================================
+   MAIN DASHBOARD PANELS
+========================================== */
+
+.dashboard .dashboard-grid {
+  grid-template-columns: minmax(0, 1.25fr) minmax(360px, 1fr);
+  gap: 26px;
+  margin-top: 32px;
+  align-items: stretch;
+}
+
+.dashboard .panel {
+  padding: 32px;
+  border-radius: 21px;
+  min-height: 440px;
+}
+
+.dashboard .panel-heading {
+  margin-bottom: 28px;
+}
+
+.dashboard .panel-heading h2 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  color: #252747;
+}
+
+.dashboard .panel-heading p {
+  font-size: 16px;
+  margin-top: 9px;
+  line-height: 1.6;
+  color: #777995;
+}
+
+.dashboard .text-button {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* ==========================================
+   RECENT TRIPS
+========================================== */
+
+.dashboard .trip-card {
+  border-radius: 17px;
+}
+
+.dashboard .trip-image {
+  height: 225px;
+  padding: 22px;
+}
+
+.dashboard .trip-image span {
+  font-size: 13px;
+  padding: 10px 14px;
+}
+
+.dashboard .japan-image::after {
+  font-size: 52px;
+}
+
+.dashboard .trip-details {
+  padding: 25px;
+  gap: 20px;
+}
+
+.dashboard .trip-details h3 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #292849;
+  margin-bottom: 12px;
+}
+
+.dashboard .trip-details p,
+.dashboard .trip-meta span {
+  font-size: 16px;
+  font-weight: 500;
+  gap: 9px;
+}
+
+.dashboard .trip-meta {
+  gap: 14px;
+}
+
+.dashboard .view-trip-button {
+  font-size: 15px;
+  padding: 13px 18px;
+  margin: 0 25px 22px;
+}
+
+.dashboard .empty-trip {
+  padding: 25px 10px;
+  font-size: 15px;
+}
+
+/* ==========================================
+   BUDGET OVERVIEW
+========================================== */
+
+.dashboard .budget-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard .chart-container {
+  height: 270px;
+  min-height: 270px;
+}
+
+.dashboard .chart-center span {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.dashboard .chart-center strong {
+  font-family: "DM Sans", sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.dashboard .budget-legend {
+  gap: 18px 22px;
+  margin-top: 22px;
+}
+
+.dashboard .legend-item {
+  font-size: 15px;
+  font-weight: 600;
+  gap: 10px;
+  padding: 5px 0;
+}
+
+.dashboard .legend-item strong {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.dashboard .legend-dot {
+  width: 12px;
+  height: 12px;
+}
+
+.dashboard .budget-note {
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 24px;
+}
+
+/* ==========================================
+   QUICK ACTIONS
+========================================== */
+
+.dashboard .quick-actions-section {
+  margin-top: 35px;
+}
+
+.dashboard .quick-actions {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.dashboard .action-card {
+  min-height: 125px;
+  padding: 26px;
+  border-radius: 19px;
+  gap: 18px;
+}
+
+.dashboard .action-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+}
+
+.dashboard .action-card h3 {
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: #292849;
+}
+
+.dashboard .action-card p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #777995;
+}
+
+/* ==========================================
+   HEADER AND SIDEBAR READABILITY
+========================================== */
+
+.sidebar .nav-item {
+  font-size: 15px;
+  padding: 16px 14px;
+  font-weight: 700;
+}
+
+.sidebar .sidebar-label {
+  font-size: 12px;
+}
+
+.sidebar .brand {
+  font-size: 25px;
+}
+
+.top-header {
+  height: 88px;
+}
+
+.header-search input {
+  font-size: 15px;
+}
+
+.header-profile {
+  font-size: 15px;
+}
+
+/* ==========================================
+   HOVER EFFECTS
+========================================== */
+
+.dashboard .stat-card,
+.dashboard .panel,
+.dashboard .action-card {
+  transition: all 0.25s ease;
+}
+
+.dashboard .stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(83, 109, 254, 0.11);
+}
+
+.dashboard .action-card:hover {
+  transform: translateY(-5px);
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1250px) {
+  .dashboard .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .page-content {
+    padding: 28px 25px 45px;
+  }
+
+  .dashboard .welcome-section {
+    padding: 40px;
+  }
+
+  .dashboard .welcome-section h1 {
+    font-size: 40px;
+  }
+
+  .dashboard .panel {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 750px) {
+  .dashboard .quick-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard .welcome-decoration {
+    display: none;
+  }
+}
+
+@media (max-width: 550px) {
+  .page-content {
+    padding: 20px 15px 35px;
+  }
+
+  .dashboard .welcome-section {
+    padding: 30px 24px;
+    min-height: auto;
+  }
+
+  .dashboard .welcome-section h1 {
+    font-size: 34px;
+  }
+
+  .dashboard .welcome-description {
+    font-size: 16px;
+  }
+
+  .dashboard .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard .stat-card {
+    min-height: 130px;
+  }
+
+  .dashboard .panel {
+    padding: 22px;
+  }
+
+  .dashboard .panel-heading h2 {
+    font-size: 23px;
+  }
+
+  .dashboard .trip-image {
+    height: 180px;
+  }
+
+  .dashboard .trip-details {
+    flex-direction: column;
+  }
+
+  .dashboard .budget-legend {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard .action-card {
+    padding: 20px;
+  }
+}
+
+
+/* ==========================================
+   TRAVELGENIE — PREMIUM DASHBOARD POLISH
+========================================== */
+
+/* Overall dashboard background */
+
+.dashboard {
+  animation: dashboardFade 0.6s ease;
+}
+
+@keyframes dashboardFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Welcome banner */
+
+.dashboard .welcome-section {
+  position: relative;
+  min-height: 340px;
+  padding: 58px 65px;
+  background: linear-gradient(
+    115deg,
+    #4d65f5 0%,
+    #7555db 48%,
+    #bd65c4 78%,
+    #e17db6 100%
+  );
+  box-shadow: 0 18px 40px rgba(104, 83, 205, 0.22);
+  overflow: hidden;
+}
+
+.dashboard .welcome-section::before {
+  width: 350px;
+  height: 350px;
+  right: 150px;
+  top: -210px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.dashboard .welcome-section::after {
+  width: 260px;
+  height: 260px;
+  right: -60px;
+  bottom: -160px;
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.dashboard .welcome-section h1 {
+  font-size: clamp(44px, 4vw, 58px);
+  max-width: 700px;
+  letter-spacing: -1.5px;
+}
+
+.dashboard .welcome-description {
+  font-size: 19px;
+  color: rgba(255,255,255,0.94);
+}
+
+.dashboard .welcome-decoration {
+  width: 270px;
+  height: 230px;
+  background: rgba(255,255,255,0.13);
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: 0 15px 40px rgba(45,25,100,0.12);
+  backdrop-filter: blur(12px);
+}
+
+.dashboard .welcome-decoration svg {
+  width: 100px;
+  height: 100px;
+}
+
+/* Statistics cards */
+
+.dashboard .stat-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 165px;
+  padding: 30px;
+  border: 1px solid #e9e5fa;
+  background: linear-gradient(145deg, #ffffff, #faf9ff);
+  box-shadow: 0 8px 25px rgba(57, 49, 120, 0.055);
+}
+
+.dashboard .stat-card::after {
+  content: "";
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  right: -48px;
+  bottom: -58px;
+  background: linear-gradient(
+    135deg,
+    rgba(83,109,254,0.07),
+    rgba(215,110,175,0.10)
+  );
+}
+
+.dashboard .stat-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 19px;
+}
+
+.dashboard .stat-info h2 {
+  font-size: 40px;
+  letter-spacing: -1.5px;
+}
+
+.dashboard .stat-title {
+  font-size: 16px;
+  color: #555a80;
+}
+
+/* Dashboard panels */
+
+.dashboard .panel {
+  border: 1px solid #e9e6f5;
+  border-radius: 23px;
+  background: #ffffff;
+  box-shadow: 0 9px 30px rgba(55, 48, 115, 0.055);
+  padding: 32px;
+}
+
+.dashboard .panel-heading h2 {
+  font-size: 29px;
+  letter-spacing: -0.8px;
+}
+
+.dashboard .panel-heading p {
+  font-size: 16px;
+}
+
+/* Recent trip image */
+
+.dashboard .trip-image {
+  height: 245px;
+}
+
+.dashboard .japan-image {
+  background:
+    linear-gradient(
+      0deg,
+      rgba(32, 25, 85, 0.55),
+      rgba(83, 76, 170, 0.02)
+    ),
+    linear-gradient(
+      135deg,
+      #8299ee,
+      #c99bdb,
+      #f0b3c9
+    );
+}
+
+.dashboard .japan-image::after {
+  font-size: 60px;
+  letter-spacing: 7px;
+  text-shadow: 0 4px 20px rgba(35, 25, 90, 0.2);
+}
+
+.dashboard .trip-details h3 {
+  font-size: 25px;
+}
+
+.dashboard .trip-details p,
+.dashboard .trip-meta span {
+  font-size: 16px;
+}
+
+/* Budget panel */
+
+.dashboard .budget-panel {
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(225, 210, 255, 0.25),
+      transparent 35%
+    ),
+    #ffffff;
+}
+
+.dashboard .chart-container {
+  height: 290px;
+}
+
+.dashboard .chart-center strong {
+  font-size: 36px;
+}
+
+.dashboard .budget-legend {
+  gap: 18px 25px;
+}
+
+.dashboard .legend-item {
+  font-size: 16px;
+}
+
+/* Quick action cards */
+
+.dashboard .action-card {
+  position: relative;
+  min-height: 145px;
+  padding: 28px;
+  border: 1px solid #e9e5f7;
+  border-radius: 21px;
+  background: linear-gradient(
+    140deg,
+    #ffffff,
+    #faf9ff
+  );
+  box-shadow: 0 7px 22px rgba(65, 53, 140, 0.045);
+}
+
+.dashboard .action-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 19px;
+}
+
+.dashboard .action-card h3 {
+  font-size: 20px;
+}
+
+.dashboard .action-card p {
+  font-size: 15px;
+}
+
+/* Hover effects */
+
+.dashboard .stat-card:hover,
+.dashboard .action-card:hover,
+.dashboard .panel:hover {
+  box-shadow: 0 16px 38px rgba(90, 72, 180, 0.12);
+}
+
+.dashboard .stat-card:hover .stat-icon,
+.dashboard .action-card:hover .action-icon {
+  transform: scale(1.08);
+  transition: transform 0.25s ease;
+}
+
+.dashboard .action-card > svg {
+  color: #8055dc;
+  transition: transform 0.25s ease;
+}
+
+.dashboard .action-card:hover > svg {
+  transform: translate(4px, -4px);
+}
+
+/* Sidebar polish */
+
+.sidebar .nav-item {
+  min-height: 47px;
+  font-size: 15px;
+  border-radius: 12px;
+}
+
+.sidebar .brand {
+  margin-bottom: 58px;
+}
+
+/* Responsive adjustments */
+
+@media (max-width: 900px) {
+  .dashboard .welcome-section {
+    padding: 40px;
+    min-height: 290px;
+  }
+
+  .dashboard .welcome-section h1 {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 550px) {
+  .dashboard .welcome-section {
+    padding: 30px 23px;
+    min-height: auto;
+  }
+
+  .dashboard .welcome-section h1 {
+    font-size: 34px;
+  }
+
+  .dashboard .welcome-description {
+    font-size: 16px;
+  }
+
+  .dashboard .panel {
+    padding: 22px;
+  }
+
+  .dashboard .panel-heading h2 {
+    font-size: 23px;
+  }
+
+  .dashboard .stat-info h2 {
+    font-size: 34px;
+  }
+}

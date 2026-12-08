@@ -22,6 +22,12 @@ class TravelState(TypedDict, total=False):
     budget_analysis: str
     itinerary: str
 
+    # Structured Budget Information
+    budget_estimates: dict
+    budget_breakdown: dict
+    budget_estimate_complete: bool
+    budget_missing_categories: List[str]
+    known_cost_subtotal: float
     # Review system
     review: str
     review_status: str
